@@ -10,7 +10,16 @@
     function promptProof() {
       const desc = prompt('Ce vrei să atestezi? Ex: “Participant hackathon 2025”');
       if (desc) {
-        alert('Proof-ul tău va fi salvat on-chain!\n' + desc);
+        const trimmedDesc = desc.trim();
+        if (trimmedDesc.length === 0) {
+          alert('Eroare: Descrierea nu poate fi goală.');
+          return;
+        }
+        if (trimmedDesc.length > 255) {
+          alert('Eroare: Descrierea este prea lungă (maxim 255 caractere).');
+          return;
+        }
+        alert('Proof-ul tău va fi salvat on-chain!\n' + trimmedDesc);
         // Integrare SDK dApp/JS call pentru a trimite către contract
       }
     }
