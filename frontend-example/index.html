@@ -10,7 +10,8 @@
     function promptProof() {
       const desc = prompt('Ce vrei să atestezi? Ex: “Participant hackathon 2025”');
       if (desc && desc.trim()) {
-        alert('Proof-ul tău va fi salvat on-chain!\n' + desc.trim());
+        const sanitizedDesc = desc.trim();
+        alert('Proof-ul tău va fi salvat on-chain!\n' + sanitizedDesc);
         // Integrare SDK dApp/JS call pentru a trimite către contract
       }
     }
