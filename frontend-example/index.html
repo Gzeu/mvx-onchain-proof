@@ -14,6 +14,8 @@
         const sanitizedDesc = desc.trim().slice(0, 256);
         alert('Proof-ul tău va fi salvat on-chain!\n' + sanitizedDesc);
         // Integrare SDK dApp/JS call pentru a trimite către contract
+      } else if (desc !== null) {
+        alert('Te rog să introduci o descriere validă.');
       }
     }
   </script>
